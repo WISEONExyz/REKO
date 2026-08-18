@@ -1,0 +1,125 @@
+as<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REKO — Powered by ALAT</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --reko-pine:#1B4D3E;--reko-sage:#4A7C59;--reko-mint:#22C55E;--reko-concrete:#D1D5DB;--reko-kraft:#E5E0D8;--reko-canvas:#F8FAFC;--reko-iron:#1F2937;--reko-muted:#4B5563;
+  --reko-bg-app:var(--reko-canvas);--reko-bg-card:#FFFFFF;--reko-border:var(--reko-concrete);
+  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;
+}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--reko-bg-app);color:var(--reko-iron);-webkit-font-smoothing:antialiased}
+.mono{font-family:'JetBrains Mono',monospace}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+svg{flex-shrink:0}
+/* AUTH */
+#auth{position:fixed;inset:0;z-index:100;background:var(--reko-canvas);display:flex;flex-direction:column;overflow:auto}
+.auth-screen{display:none;flex:1}
+.auth-screen.active{display:flex;flex-direction:column}
+.auth-top{height:56px;display:flex;align-items:center;padding:0 24px;border-bottom:1px solid var(--reko-border);background:white;justify-content:space-between}
+.auth-card{max-width:520px;width:100%;margin:0 auto;padding:32px 24px}
+.btn{height:44px;border-radius:var(--radius-md);font-weight:600;font-size:14px;border:none;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s;width:100%}
+.btn:active{transform:scale(.98)}
+.btn-pine{background:var(--reko-pine);color:white}
+.btn-pine:hover{background:#14382D}
+.btn-outline{background:white;border:1.5px solid var(--reko-pine);color:var(--reko-pine)}
+.btn-ghost{background:white;border:1.5px solid var(--reko-concrete);color:var(--reko-iron)}
+.btn-alat{background:white;border:1.5px solid #900C3F;color:#900C3F}
+.input{height:44px;border:1.5px solid var(--reko-concrete);border-radius:var(--radius-md);padding:0 14px;font-size:15px;width:100%;outline:none;background:white}
+.input:focus{border-color:var(--reko-pine);box-shadow:0 0 0 3px rgba(27,77,62,.10)}
+.label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--reko-muted);margin-bottom:6px;display:block}
+.otp{display:flex;gap:8px}
+.otp input{width:46px;height:50px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:18px;border:1.5px solid var(--reko-concrete);border-radius:var(--radius-md);outline:none}
+.otp input:focus{border-color:var(--reko-pine)}
+.badge-success{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);color:#166534;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+/* HEADER */
+.header{height:64px;background:white;border-bottom:1px solid var(--reko-border);position:sticky;top:0;z-index:40;display:flex;align-items:center}
+.header-inner{max-width:1280px;width:100%;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--reko-muted);display:flex;align-items:center;gap:7px;position:relative}
+.nav a.active{background:var(--reko-pine);color:white}
+.nav a.active svg{stroke:white}
+.h-right{display:flex;align-items:center;gap:10px}
+.icon-btn{width:40px;height:40px;border-radius:999px;border:1px solid var(--reko-concrete);background:white;display:flex;align-items:center;justify-content:center;position:relative}
+.cart-btn{height:40px;padding:0 14px 0 12px;border-radius:999px;background:var(--reko-pine);color:white;border:none;display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
+.cart-count{position:absolute;top:-6px;right:-6px;background:var(--reko-mint);color:var(--reko-pine);font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:flex;align-items:center;justify-content:center;border:2px solid white}
+.user{padding:4px 10px 4px 4px;border:1px solid var(--reko-concrete);border-radius:999px;display:flex;align-items:center;gap:8px;background:white}
+.user-av{width:30px;height:30px;border-radius:999px;background:var(--reko-pine);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+/* WRAP */
+.wrap{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-columns:1fr 340px;gap:18px}
+@media(max-width:1020px){.wrap{grid-template-columns:1fr} .nav{display:none}}
+.main{display:flex;flex-direction:column;gap:18px}
+.side{display:flex;flex-direction:column;gap:18px}
+.banner{background:var(--reko-pine);border-radius:var(--radius-lg);padding:22px 24px;display:flex;align-items:center;justify-content:space-between;color:white;position:relative;overflow:hidden}
+.card{background:white;border:1px solid var(--reko-border);border-radius:var(--radius-lg);box-shadow:0 4px 12px rgba(31,41,55,.06);overflow:hidden}
+.card-head{padding:16px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--reko-border)}
+.card-body{padding:18px}
+.label2{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--reko-muted);margin-bottom:8px}
+.scrap-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:640px){.scrap-grid{grid-template-columns:repeat(3,1fr)}}
+.scrap{border:1.5px solid var(--reko-concrete);border-radius:12px;padding:16px 8px;text-align:center;cursor:pointer;position:relative;background:white;transition:.15s}
+.scrap.active{border-color:var(--reko-pine);background:var(--reko-kraft);box-shadow:0 0 0 2px var(--reko-pine)}
+.scrap-check{position:absolute;top:6px;right:6px;width:18px;height:18px;background:var(--reko-pine);color:white;border-radius:999px;display:none;align-items:center;justify-content:center}
+.scrap.active .scrap-check{display:flex}
+.estimate-box{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);border-radius:12px;padding:16px}
+.estimate-amt{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;color:var(--reko-pine);margin-top:4px}
+.link{color:var(--reko-pine);font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer}
+.btn-primary{background:var(--reko-pine);color:white;border:none;padding:12px 18px;border-radius:var(--radius-md);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.btn-primary:hover{background:#14382D}
+.btn-primary:active{transform:scale(.98);background:#0F2C23}
+.divider{height:1px;background:var(--reko-border);margin:16px 0}
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:12px;padding:10px 0;position:relative}
+.step-icon{width:36px;height:36px;border-radius:999px;background:rgba(27,77,62,.08);border:1px solid rgba(27,77,62,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step:not(:last-child)::before{content:"";position:absolute;left:17px;top:38px;bottom:-6px;width:1px;border-left:1px dashed var(--reko-concrete)}
+.table{width:100%;border-collapse:collapse}
+.table th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--reko-muted);text-align:left;padding:12px 16px;border-bottom:1px solid var(--reko-border);background:#F9FAFB;font-weight:600}
+.table td{padding:14px 16px;font-size:13px;border-bottom:1px solid #F3F4F6}
+.status-pill{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:6px;border:1px solid}
+.s-assigned{background:rgba(74,124,89,.10);color:var(--reko-sage);border-color:rgba(74,124,89,.25)}
+.s-weighed{background:#FFFBEB;color:#92400E;border-color:#FDE68A}
+.s-paid{background:rgba(34,197,94,.12);color:#166534;border-color:rgba(34,197,94,.3)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:380px;max-width:92vw;background:white;z-index:60;transform:translateX(100%);transition:.3s;box-shadow:-20px 0 60px rgba(0,0,0,.15);display:flex;flex-direction:column}
+.drawer.open{transform:translateX(0)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:55;display:none}
+.overlay.show{display:block}
+.qty{width:28px;height:28px;border-radius:999px;border:1px solid var(--reko-concrete);background:white;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
+.assistant{position:fixed;bottom:20px;right:20px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.chat{width:340px;background:white;border:1px solid var(--reko-border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.15)}
+.chat-head{background:var(--reko-pine);color:white;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+.bubble{background:var(--reko-canvas);padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.4;border:1px solid var(--reko-border)}
+.bubble.me{background:var(--reko-pine);color:white;align-self:flex-end;border:none}
+.quick{padding:7px 12px;border-radius:999px;border:1.5px solid var(--reko-pine);background:white;color:var(--reko-pine);font-size:12px;font-weight:600;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--reko-iron);color:white;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:70}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="auth">
+  <div class="auth-screen active" id="a-splash">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;background:var(--reko-canvas);position:relative">
+      <div style="animation:pop .7s ease;display:flex;flex-direction:column;align-items:center">
+        <!-- Logo from image -->
+        <img src="assets/branding/reko.jpeg" alt="REKO logo" style="width:280px;max-width:80vw;height:auto;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.08);object-fit:cover">
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--reko-muted);margin-top:18px">Turn Waste Into Worth</div>
+      </div>
+      <div style="position:absolute;bottom:32px;left:32px;right:32px;max-width:420px;margin:0 auto;width:92%">
+        <div style="height:4px;background:var(--reko-concrete);border-radius:999px;overflow:hidden"><div id="splashBar" style="height:100%;width:0%;background:var(--reko-mint);transition:width .1s linear"></div></div>
+        <div class="mono" style="font-size:10px;color:var(--reko-muted);margin-top:8px;letter-spacing:.08em;text-transform:uppercase">Powering Possibilities — Wema Bank ALAT</div>
+      </div>
+    </div>
+  </div>
+
+... (truncated for brevity) ...
+
+</body>
+</html>

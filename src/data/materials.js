@@ -1,7 +1,7 @@
 ﻿export const materials = [
-  { name: "Metal", icon: "\u{1FA99}" },
-  { name: "Plastic", icon: "\u{1F9F4}" },
-  { name: "E-Waste", icon: "\u{1F50C}" },
-  { name: "Paper", icon: "\u{1F4C4}" },
-  { name: "Other", icon: "\u{1F4E6}" },
+  { name: "Metal", icon: String.fromCodePoint(0x1fa99) },
+  { name: "Plastic", icon: String.fromCodePoint(0x1f9f4) },
+  { name: "E-Waste", icon: String.fromCodePoint(0x1f50c) },
+  { name: "Paper", icon: String.fromCodePoint(0x1f4c4) },
+  { name: "Other", icon: String.fromCodePoint(0x1f4e6) },
 ];

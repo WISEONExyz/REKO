@@ -1,6 +1,6 @@
 ﻿import express from "express";
 import cors from "cors";
-import { config, missing } from "./config.js";
+import { config } from "./config.js";
 import {
   createSession,
   requireSession,
@@ -17,16 +17,23 @@ import {
   payBill,
   createPickup,
   listPickups,
+  listPickupsForCollector,
+  listPickupsForUser,
   estimatePickup,
+  approvePickupEstimate,
+  listNotifications,
+  markNotificationRead,
   releasePickupFunds,
   registerCollector,
   findCollector,
-} from "./services/wemaClient.js";
-import { answerSustainabilityQuestion } from "./services/geminiService.js";
+  seedDemoAccounts,
+} from "./services/walletService.js";
+import { answerSustainabilityQuestion } from "./services/groqService.js";
 
 const app = express();
 app.use(cors({ origin: config.clientOrigin }));
 app.use(express.json({ limit: "32kb" }));
+seedDemoAccounts();
 
 async function handle(fn, res, success = 200) {
   try {
@@ -42,7 +49,7 @@ app.get("/api/health", (_req, res) =>
   res.json({
     ok: true,
     service: "reko-api",
-    walletMode: config.wema.mock ? "mock" : "live",
+    walletMode: "local-mock",
   }),
 );
 app.post("/api/auth/demo", (req, res) => {
@@ -168,27 +175,50 @@ app.post("/api/pickups", requireSession, requireRole("user"), (req, res) => {
   );
 });
 app.get(
+  "/api/pickups",
+  requireSession,
+  requireRole("user"),
+  (req, res) => handle(() => ({ pickups: listPickupsForUser(req.userId) }), res),
+);
+app.get(
   "/api/collector/pickups",
   requireSession,
   requireRole("collector"),
-  (_req, res) => handle(() => ({ pickups: listPickups() }), res),
+  (req, res) => handle(() => ({ pickups: listPickupsForCollector(req.userId) }), res),
 );
 app.post(
   "/api/collector/pickups/:pickupId/estimate",
   requireSession,
+  requireRole("collector"),
   (req, res) =>
     handle(
-      () => ({
-        pickup: estimatePickup(req.params.pickupId, Number(req.body?.amount)),
-      }),
+      () => ({ pickup: estimatePickup(req.params.pickupId, Number(req.body?.amount), req.userId) }),
       res,
     ),
 );
 app.post(
+  "/api/collector/pickups/:pickupId/approve",
+  requireSession,
+  requireRole("collector"),
+  (req, res) => handle(() => ({ pickup: approvePickupEstimate(req.params.pickupId, req.userId) }), res),
+);
+app.post(
   "/api/collector/pickups/:pickupId/release",
   requireSession,
-  (req, res) =>
-    handle(() => ({ pickup: releasePickupFunds(req.params.pickupId) }), res),
+  requireRole("collector"),
+  (req, res) => handle(() => ({ pickup: releasePickupFunds(req.params.pickupId, req.userId) }), res),
+);
+app.get("/api/notifications", requireSession, (req, res) =>
+  handle(
+    () => ({ notifications: listNotifications(req.role === "collector" ? { collectorId: req.userId } : { userId: req.userId }) }),
+    res,
+  ),
+);
+app.patch("/api/notifications/:notificationId/read", requireSession, (req, res) =>
+  handle(
+    () => markNotificationRead(req.params.notificationId, req.role === "collector" ? { collectorId: req.userId } : { userId: req.userId }),
+    res,
+  ),
 );
 app.post("/api/chat/sustainability", async (req, res) => {
   const { question } = req.body || {};
@@ -204,16 +234,10 @@ app.use((_req, res) => res.status(404).json({ error: "Route not found." }));
 
 if (process.env.NODE_ENV !== "test")
   app.listen(config.port, () => {
-    const state = config.wema.mock
-      ? "mock mode"
-      : `live mode (${
-          missing([
-            ["base URL", config.wema.baseUrl],
-            ["path", config.wema.virtualAccountPath],
-          ]).join(", ") || "configured"
-        })`;
-    console.log(
-      `REKO API listening on http://localhost:${config.port} — Wema ${state}`,
-    );
+    console.log(`REKO API listening on http://localhost:${config.port} - local mock wallet mode`);
   });
 export { app };
+
+
+
+

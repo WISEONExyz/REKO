@@ -2,13 +2,17 @@
 import { createRoot } from "react-dom/client";
 import {
   ArrowRight,
+  Award,
   Bell,
   Bot,
   Camera,
+  CheckCircle2,
   Check,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
   CircleHelp,
+  Clock,
   Eye,
   EyeOff,
   FileText,
@@ -19,6 +23,7 @@ import {
   Map,
   MapPin,
   Menu,
+  Navigation,
   MessageCircle,
   MoreVertical,
   PackageCheck,
@@ -26,7 +31,14 @@ import {
   Recycle,
   Send,
   ShieldCheck,
+  Settings,
+  Star,
+  TrendingUp,
+  User,
+  XCircle,
   Truck,
+  Users,
+  Leaf,
   WalletCards,
   X,
 } from "lucide-react";
@@ -87,6 +99,19 @@ function TypingLogo() {
     </div>
   );
 }
+const landingNavLinks = [["how", "How it works"], ["collectors", "For Collectors"], ["stations", "Drop Stations"], ["pricing", "Pricing"], ["about", "About Us"]];
+const landingBenefits = [[Truck, "Easy", "Pickup", "We come to you"], [ShieldCheck, "Fair &", "Transparent", "Best prices always"], [Users, "Impactful", "Community", "Cleaner communities"]];
+const landingStats = [[Leaf, "10K+", "Happy Users"], [Recycle, "250K+", "Tons of Scrap Recycled"], [MapPin, "500+", "Active Drop Stations"], [null, "&#x20A6;50M+", "Value Returned to Users"]];
+const landingPartners = ["ALAT", "WEMA BANK", "LAGOS RECYCLES", "GREENPOINT", "ecosystem"];
+function EarnArt() {
+  return <svg viewBox="0 0 600 630" role="img" aria-label="Recycling turns into earnings"><defs><radialGradient id="earnBg"><stop offset="0%" stopColor="#1f6b46"/><stop offset="100%" stopColor="#06201a"/></radialGradient><linearGradient id="coinGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#ffe29a"/><stop offset="100%" stopColor="#e8b64a"/></linearGradient></defs><rect width="600" height="630" fill="url(#earnBg)"/><circle cx="480" cy="110" r="140" fill="#3a9c68" opacity=".35"/><circle cx="190" cy="300" r="78" fill="#ffffff" opacity=".08" stroke="#8fe0b6" strokeWidth="3"/><text x="190" y="322" fontSize="60" textAnchor="middle" fill="#8fe0b6">&#x267B;</text><path d="M268 300 C320 258 348 258 396 288" stroke="#ffd27a" strokeWidth="4" fill="none" strokeDasharray="1 12"/><polygon points="390,276 410,288 390,301" fill="#ffd27a"/><ellipse cx="430" cy="316" rx="72" ry="23" fill="#c98f2e"/><ellipse cx="430" cy="300" rx="72" ry="23" fill="url(#coinGrad)"/><ellipse cx="430" cy="284" rx="72" ry="25" fill="url(#coinGrad)" stroke="#fff4d6" strokeWidth="2"/><text x="430" y="295" fontSize="32" fontWeight="800" textAnchor="middle" fill="#7a4e12">&#x20A6;</text><rect y="470" width="600" height="160" fill="#000" opacity=".38"/><text x="40" y="560" fontSize="42" fontWeight="800" fill="#fff">Earn as you</text><text x="40" y="606" fontSize="42" fontWeight="800" fill="#8fe0b6">recycle</text></svg>;
+}
+const heroSlides = [{ key: "reko", alt: "REKO logo on a stone slab", render: () => <img src="/reko-side.png" alt="REKO logo on a stone slab"/> }, { key: "earn", alt: "Recycling turns into earnings", render: () => <EarnArt/> }];
+function HeroCarousel() {
+  const [active, setActive] = useState(0); const [paused, setPaused] = useState(false);
+  useEffect(() => { if (paused || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return; const timer = setTimeout(() => setActive((value) => (value + 1) % heroSlides.length), 5000); return () => clearTimeout(timer); }, [active, paused]);
+  return <div className="landing-art-frame" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>{heroSlides.map((slide, index) => <div className={`carousel-slide ${index === active ? "is-active" : ""}`} key={slide.key} aria-hidden={index !== active}>{slide.render()}</div>)}<button className="carousel-arrow prev" onClick={() => setActive((value) => (value - 1 + heroSlides.length) % heroSlides.length)} aria-label="Previous slide"><ChevronLeft size={18}/></button><button className="carousel-arrow next" onClick={() => setActive((value) => (value + 1) % heroSlides.length)} aria-label="Next slide"><ChevronRight size={18}/></button><div className="carousel-dots">{heroSlides.map((slide, index) => <button key={slide.key} className={index === active ? "is-active" : ""} onClick={() => setActive(index)} aria-label={`Show ${slide.alt}`}/>)}</div></div>;
+}
 function Opening({ onEnter, onNavigate }) {
   return (
     <main className="landing-page">
@@ -100,7 +125,7 @@ function Opening({ onEnter, onNavigate }) {
             <span>E</span>
             <span>K</span>
             <span>O</span>
-            <span className="recycle-mark">♻</span>
+            <span className="recycle-mark">&#x267B;</span>
           </div>
         </div>
       </div>
@@ -121,7 +146,7 @@ function Opening({ onEnter, onNavigate }) {
         </button>
       </header>
       <section className="landing-copy">
-        <span className="eyebrow">♻ Recycle Today, Reap Tomorrow</span>
+        <span className="eyebrow">&#x267B; Recycle Today, Reap Tomorrow</span>
         <h1>
           Turn your scrap
           <br />
@@ -186,8 +211,8 @@ function Opening({ onEnter, onNavigate }) {
           <small>Active Drop Stations</small>
         </span>
         <span>
-          <span className="naira">₦</span>
-          <b>₦50M+</b>
+          <span className="naira">&#x20A6;</span>
+          <b>&#x20A6;50M+</b>
           <small>Value Returned to Users</small>
         </span>
       </section>
@@ -195,28 +220,28 @@ function Opening({ onEnter, onNavigate }) {
         Trusted by leading communities and organizations
         <br />
         <small>
-          ALAT　　WEMA BANK　　LAGOS RECYCLES　　GREENPOINT　　ecosystem
+          ALATã€€ã€€WEMA BANKã€€ã€€LAGOS RECYCLESã€€ã€€GREENPOINTã€€ã€€ecosystem
         </small>
       </footer>
     </main>
   );
 }
 function LeafIcon() {
-  return <span className="leaf-icon">♻</span>;
+  return <span className="leaf-icon">&#x267B;</span>;
 }
 
 function Auth({ onEnter }) {
   const [mode, setMode] = useState("email");
   const [show, setShow] = useState(false);
-  const [email, setEmail] = useState("demo@reko.local");
-  const [name, setName] = useState("User");
+  const [email, setEmail] = useState("test.customer@reko.local");
+  const [name, setName] = useState("Test Customer");
   return (
     <main className="auth-page">
       <section className="auth-card">
         <Logo compact />
         <div className="auth-copy">
           <h1>
-            Welcome back! <span>👋</span>
+            Welcome back! <span>&#x1F44B;</span>
           </h1>
           <p>Sign in to continue making impact</p>
         </div>
@@ -276,7 +301,7 @@ function Auth({ onEnter }) {
           <strong>G</strong> Continue with Google
         </button>
         <p className="signup">
-          Don’t have an account?{" "}
+          Don't have an account?{" "}
           <button onClick={() => onEnter({ name, email })}>Sign up</button>
         </p>
         <small className="demo-hint">
@@ -293,34 +318,51 @@ const initialRequests = [
     type: "Metal",
     weight: "25 kg",
     status: "Collector assigned",
-    date: "May 25, 2025 · 10:00 AM",
-    payout: "₦5,250.00",
+    date: "May 25, 2025 &middot; 10:00 AM",
+    payout: "&#x20A6;5,250.00",
   },
   {
     id: "#REKO-1023",
     type: "Plastic",
     weight: "18 kg",
     status: "Weighed",
-    date: "May 22, 2025 · 4:00 PM",
-    payout: "₦2,340.00",
+    date: "May 22, 2025 &middot; 4:00 PM",
+    payout: "&#x20A6;2,340.00",
   },
   {
     id: "#REKO-1022",
     type: "E-Waste",
     weight: "12 kg",
     status: "Paid",
-    date: "May 19, 2025 · 11:30 AM",
-    payout: "₦1,560.00",
+    date: "May 19, 2025 &middot; 11:30 AM",
+    payout: "&#x20A6;1,560.00",
   },
 ];
 
-function Dashboard({ onSignOut, onNavigate, walletId }) {
+function NotificationBell({ onMessage }) {
+  const [open, setOpen] = useState(false);
+  const [notifications, setNotifications] = useState([]);
+  const ref = React.useRef(null);
+  async function loadNotifications() { try { const result = await api("/notifications"); setNotifications(result.notifications || []); } catch {} }
+  useEffect(() => { function closeOutside(event) { if (ref.current && !ref.current.contains(event.target)) setOpen(false); } document.addEventListener("mousedown", closeOutside); return () => document.removeEventListener("mousedown", closeOutside); }, []);
+  useEffect(() => { if (!open) return; loadNotifications(); const interval = setInterval(loadNotifications, 4000); return () => clearInterval(interval); }, [open]);
+  function toggle() { const next = !open; setOpen(next); if (next) loadNotifications(); }
+  async function read(notification) { try { await api(`/notifications/${notification.id}/read`, { method: "PATCH" }); } catch {} setNotifications((items) => items.map((item) => item.id === notification.id ? { ...item, read: true } : item)); onMessage?.(notification.message); setOpen(false); }
+  return (<div className="notification-wrap" ref={ref}><button className="bell" onClick={toggle} aria-label="Notifications" aria-expanded={open}><Bell />{notifications.some((item) => !item.read) && <i />}</button>{open && <div className="notification-dropdown" role="dialog" aria-label="Notifications"><div className="notification-dropdown-head"><b>Notifications</b><small>{notifications.length} update{notifications.length === 1 ? "" : "s"}</small></div>{notifications.length === 0 ? <p className="notification-empty">Welcome back! You have no new notifications.</p> : notifications.map((notification) => <button className={`notification-item ${notification.read ? "read" : ""}`} key={notification.id} onClick={() => read(notification)}><span className="notification-dot" /><span><b>{notification.title}</b><small>{notification.message}</small></span></button>)}</div>}</div>);
+}function Dashboard({ onSignOut, onNavigate, walletId }) {
   const [requests, setRequests] = useState(initialRequests);
   const [type, setType] = useState("Metal");
   const [weight, setWeight] = useState("25");
   const [message, setMessage] = useState("");
   const [chat, setChat] = useState(false);
   const [wallet, setWallet] = useState(null);
+  useEffect(() => {
+    let active = true;
+    const loadPickups = () => api("/pickups").then(({ pickups }) => { if (active) setRequests(pickups.map((p) => ({ id: p.id, type: p.material, weight: `${p.weight} kg`, status: p.status.replaceAll("_", " "), date: new Date(p.createdAt).toLocaleString(), payout: `₦${Number(p.collectorEstimate ?? p.estimatedPayout).toLocaleString("en-NG", { minimumFractionDigits: 2 })}` }))); }).catch(() => {});
+    loadPickups();
+    const interval = setInterval(loadPickups, 4000);
+    return () => { active = false; clearInterval(interval); };
+  }, []);
   const payout = (
     Number(weight || 0) *
     (type === "Metal"
@@ -332,12 +374,12 @@ function Dashboard({ onSignOut, onNavigate, walletId }) {
           : 100)
   ).toLocaleString("en-NG", { minimumFractionDigits: 2 });
   useEffect(() => {
-    if (walletId)
-      api(`/wallets/${walletId}`)
-        .then(({ wallet: next }) => setWallet(next))
-        .catch(() =>
-          setMessage("Start the API with npm run server to load wallet data."),
-        );
+    if (!walletId) return;
+    let active = true;
+    const loadWallet = () => api(`/wallets/${walletId}`).then(({ wallet: next }) => { if (active) setWallet(next); }).catch(() => setMessage("Start the API with npm run server to load wallet data."));
+    loadWallet();
+    const interval = setInterval(loadWallet, 4000);
+    return () => { active = false; clearInterval(interval); };
   }, [walletId]);
   async function refreshWallet() {
     if (!walletId) return;
@@ -358,7 +400,7 @@ function Dashboard({ onSignOut, onNavigate, walletId }) {
         }),
       });
       await refreshWallet();
-      setMessage(`Demo payout of ₦${payout} credited to your wallet.`);
+      setMessage(`Demo payout of &#x20A6;${payout} credited to your wallet.`);
     } catch (error) {
       setMessage(error.message);
     }
@@ -366,7 +408,7 @@ function Dashboard({ onSignOut, onNavigate, walletId }) {
   async function schedule() {
     const numericWeight = Number(weight || 0);
     try {
-      await api("/pickups", {
+      const result = await api("/pickups", {
         method: "POST",
         body: JSON.stringify({
           material: type,
@@ -375,17 +417,8 @@ function Dashboard({ onSignOut, onNavigate, walletId }) {
           estimatedPayout: Number(payout.replace(/,/g, "")),
         }),
       });
-      setRequests([
-        {
-          id: "#REKO-" + (1025 + requests.length - 3),
-          type,
-          weight: `${numericWeight} kg`,
-          status: "Pending pickup",
-          date: "Upcoming · 10:00 AM",
-          payout: `₦${payout}`,
-        },
-        ...requests,
-      ]);
+      const p = result.pickup;
+      setRequests((rows) => [{ id: p.id, type: p.material, weight: `${p.weight} kg`, status: p.status.replaceAll("_", " "), date: new Date(p.createdAt).toLocaleString(), payout: `₦${Number(p.estimatedPayout).toLocaleString("en-NG", { minimumFractionDigits: 2 })}` }, ...rows]);
       setMessage("Pickup request created and sent to the collector queue.");
     } catch (error) {
       setMessage(error.message);
@@ -421,16 +454,7 @@ function Dashboard({ onSignOut, onNavigate, walletId }) {
           </button>
         </nav>
         <div className="top-actions">
-          <button
-            className="bell"
-            onClick={() =>
-              setMessage("Welcome back, User! You have no new notifications.")
-            }
-            aria-label="Notifications"
-          >
-            <Bell />
-            <i />
-          </button>
+          <NotificationBell onMessage={setMessage} />
           <button className="user-menu">
             <span>U</span>User <ChevronDown size={16} />
           </button>
@@ -443,7 +467,7 @@ function Dashboard({ onSignOut, onNavigate, walletId }) {
         <section className="welcome-banner">
           <div>
             <h1>
-              Welcome, User! <span>👋</span>
+              Welcome, User! <span>&#x1F44B;</span>
             </h1>
             <p>
               Turn your scrap into value and
@@ -456,7 +480,7 @@ function Dashboard({ onSignOut, onNavigate, walletId }) {
               Wallet balance <EyeOff size={15} />
             </small>
             <strong>
-              ₦
+              &#x20A6;
               {wallet
                 ? Number(wallet.balance).toLocaleString("en-NG", {
                     minimumFractionDigits: 2,
@@ -498,10 +522,10 @@ function Dashboard({ onSignOut, onNavigate, walletId }) {
               <div className="pickup-body">
                 <div className="form-area">
                   <h3>
-                    <span>♟</span> Let's get your pickup details
+                    <span>&#x265F;</span> Let's get your pickup details
                   </h3>
                   <p>
-                    Provide a few details about your scrap and we’ll handle the
+                    Provide a few details about your scrap and we'll handle the
                     rest.
                   </p>
                   <div className="material-row">
@@ -545,13 +569,13 @@ function Dashboard({ onSignOut, onNavigate, walletId }) {
                 <div className="estimate">
                   <h3>4. Estimated payout</h3>
                   <div className="estimate-box">
-                    <p>You’ll earn approximately</p>
-                    <strong>₦{payout}</strong>
+                    <p>You'll earn approximately</p>
+                    <strong>&#x20A6;{payout}</strong>
                     <p>Based on current market rates</p>
                     <a>View price list</a>
                   </div>
                   <div className="note">
-                    ⓘ Final payout may vary after
+                    &#x24D8; Final payout may vary after
                     <br /> weighing your scrap.
                   </div>
                   <button className="primary full" onClick={schedule}>
@@ -635,12 +659,7 @@ function Stations() {
         <h2>Nearby Drop Stations</h2>
         <a>View all</a>
       </div>
-      <div className="map">
-        <span>♻</span>
-        <span>♻</span>
-        <span>♻</span>
-        <b>●</b>
-      </div>
+      <StationMap compact />
       {[
         ["REKO Recycling Center", "0.6 km away"],
         ["GreenPoint Drop-off Hub", "1.2 km away"],
@@ -663,80 +682,102 @@ function Stations() {
     </section>
   );
 }
-function Assistant({ open, setOpen }) {
+function StationMap({ compact = false }) {
+  const stations = [
+    { name: "REKO", top: "26%", left: "22%" },
+    { name: "GreenPoint", top: "47%", left: "69%" },
+    { name: "EcoDrop", top: "69%", left: "38%" },
+  ];
+  return (
+    <div className={`station-map-visual ${compact ? "compact" : ""}`}>
+      <div className="map-water" />
+      <div className="map-road road-one" />
+      <div className="map-road road-two" />
+      <div className="map-road road-three" />
+      <div className="map-route" />
+      {stations.map((station) => (
+        <span className="map-marker" style={{ top: station.top, left: station.left }} key={station.name}>
+          &#x267B;<small>{station.name}</small>
+        </span>
+      ))}
+      <span className="map-user" title="Your location" />
+      {!compact && <b className="map-label">Lagos drop station network</b>}
+    </div>
+  );
+}function Assistant({ open, setOpen }) {
+  const [question, setQuestion] = useState("");
+  const [messages, setMessages] = useState([
+    { from: "bot", text: "We are always here to help with recycling and sustainability." },
+    { from: "bot", text: "How can we help today?" },
+  ]);
+  const [loading, setLoading] = useState(false);
+  async function ask(nextQuestion = question) {
+    const prompt = nextQuestion.trim();
+    if (!prompt || loading) return;
+    setMessages((current) => [...current, { from: "user", text: prompt }]);
+    setQuestion("");
+    setLoading(true);
+    try {
+      const result = await api("/chat/sustainability", {
+        method: "POST",
+        body: JSON.stringify({ question: prompt }),
+      });
+      setMessages((current) => [...current, { from: "bot", text: result.answer }]);
+    } catch (error) {
+      setMessages((current) => [...current, { from: "bot", text: error.message || "Fashola is unavailable right now." }]);
+    } finally {
+      setLoading(false);
+    }
+  }
   return (
     <>
       {!open && (
-        <button
-          className="chat-launcher"
-          onClick={() => setOpen(true)}
-          aria-label="Open Reko Assistant"
-        >
+        <button className="chat-launcher" onClick={() => setOpen(true)} aria-label="Open Fashola chatbot">
           <Bot />
         </button>
       )}
       {open && (
-        <section className="assistant floating-assistant">
-          <div className="assistant-head">
+        <section className="assistant floating-assistant" aria-label="Fashola sustainability chatbot">
+          <div className="assistant-head fashola-head">
+            <button className="chat-back" onClick={() => setOpen(false)} aria-label="Close Fashola">&lsaquo;</button>
             <span>
-              <Bot /> <b>Reko Assistant</b>
-              <small>
-                Online <i />
-              </small>
+              <Bot />
+              <b>Fashola</b>
+              <small>The REKO sustainability team can also help</small>
             </span>
-            <button onClick={() => setOpen(false)}>
-              <MoreVertical />
-            </button>
-            <button onClick={() => setOpen(false)} aria-label="Close assistant">
-              −
-            </button>
+            <button onClick={() => setMessages([])} aria-label="Clear conversation"><MoreVertical /></button>
+            <button onClick={() => setOpen(false)} aria-label="Close assistant">&times;</button>
           </div>
-          <div className="chat-body">
-            <div className="bubble">
-              Hi! I’m Reko Assistant 🤖
-              <br />I can help you with pickup, pricing, or any other questions.
-              What would you like to know?
-            </div>
-            <div className="quick">
-              <button>How do pickups work?</button>
-              <button>What items do you collect?</button>
-              <button>Check request status</button>
-            </div>
-            <button className="human">
-              <MessageCircle /> Talk to a human agent
-            </button>
+          <div className="chat-body fashola-body">
+            {messages.map((item, index) => (
+              <div className={`fashola-message ${item.from}`} key={`${item.from}-${index}`}>{item.text}</div>
+            ))}
+            {loading && <div className="fashola-message bot typing">Fashola is typing...</div>}
           </div>
+          <form className="fashola-compose" onSubmit={(event) => { event.preventDefault(); ask(); }}>
+            <input value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Message..." disabled={loading} />
+            <button type="submit" disabled={loading || !question.trim()} aria-label="Send message"><Send size={17} /></button>
+          </form>
         </section>
       )}
     </>
   );
-}
-function ReferenceLanding({ onEnter, onNavigate }) {
+}function ReferenceLanding({ onEnter, onNavigate }) {
   return (
-    <main className="reference-landing">
-      <div className="reference-shade" />
-      <header className="reference-header">
-        <TypingLogo />
-        <div className="reference-actions">
-          <button onClick={() => onNavigate("how")}>How it works</button>
-          <button onClick={() => onNavigate("collectors")}>
-            For Collectors
-          </button>
-          <button onClick={() => onNavigate("stations")}>Drop Stations</button>
-          <button onClick={() => onNavigate("pricing")}>Pricing</button>
-          <button onClick={() => onNavigate("about")}>About Us</button>
-          <button className="primary" onClick={onEnter}>
-            Get Started <ArrowRight />
-          </button>
-        </div>
+    <main className="landing-page">
+      <div className="landing-glow" aria-hidden="true" />
+      <header className="landing-nav">
+        <div className="landing-logo"><Recycle size={20} strokeWidth={2.75} />REKO</div>
+        <nav aria-label="Primary">{landingNavLinks.map(([key, label]) => <button key={key} onClick={() => onNavigate?.(key)}>{label}</button>)}</nav>
+        <div className="landing-nav-actions"><button className="primary" onClick={onEnter}>Get Started <ArrowRight size={16} /></button></div>
       </header>
-      <div className="reference-hotspots">
-        <button onClick={onEnter} aria-label="Request a pickup" />
-        <button
-          onClick={() => onNavigate("stations")}
-          aria-label="Find drop stations"
-        />
-      </div>
+      <section className="landing-hero">
+        <div className="landing-copy"><span className="landing-eyebrow"><Leaf size={13} /> Recycle Today, Reap Tomorrow</span><h1>Turn your scrap into <em>value</em></h1><p>REKO connects you to trusted collectors, fair prices, and a cleaner tomorrow.</p><div className="landing-actions"><button className="primary" onClick={onEnter}>Request a Pickup <Truck size={17} /></button><button className="outline" onClick={() => onNavigate?.("stations")}>Find Drop Stations <MapPin size={17} /></button></div></div>
+        <div className="landing-art"><HeroCarousel /></div>
+      </section>
+      <section className="landing-stats" aria-label="REKO impact so far">{landingStats.map(([Icon, value, label]) => <div className="landing-stat" key={label}><b>{value}</b><small>{Icon ? <Icon size={14} /> : <span className="naira">&#x20A6;</span>}{label}</small></div>)}</section>
+      <section className="landing-benefits">{landingBenefits.map(([Icon, line1, line2, sub]) => <article key={line2}><span className="landing-benefit-icon"><Icon /></span><h3>{line1} {line2}</h3><p>{sub}</p></article>)}</section>
+      <footer className="landing-footer"><p>Trusted by leading communities and organizations</p><div className="landing-partners">{landingPartners.map((partner) => <span key={partner}>{partner}</span>)}</div></footer>
     </main>
   );
 }
@@ -784,7 +825,7 @@ function PublicPage({ type, onBack, onEnter, onNavigate }) {
     <main className="public-page">
       <PublicHeader onBack={onBack} onEnter={onEnter} onNavigate={onNavigate} />
       <section className="public-hero">
-        <span className="eyebrow">♻ Recycle Today, Reap Tomorrow</span>
+        <span className="eyebrow">&#x267B; Recycle Today, Reap Tomorrow</span>
         <h1>{data[0]}</h1>
         <p>{data[1]}</p>
         <div className="info-cards">
@@ -818,7 +859,7 @@ function StationsPage({ onBack, onEnter, onNavigate }) {
       <PublicHeader onBack={onBack} onEnter={onEnter} onNavigate={onNavigate} />
       <section className="stations-content">
         <div>
-          <span className="eyebrow">♻ Find a convenient drop-off point</span>
+          <span className="eyebrow">&#x267B; Find a convenient drop-off point</span>
           <h1>Drop stations near you</h1>
           <p>Search by station, neighborhood, or area.</p>
           <label className="station-search">
@@ -836,7 +877,7 @@ function StationsPage({ onBack, onEnter, onNavigate }) {
                 <span>
                   <b>{x[0]}</b>
                   <small>
-                    {x[1]} · {x[2]}
+                    {x[1]} &middot; {x[2]}
                   </small>
                 </span>
                 <ChevronRight size={16} />
@@ -844,22 +885,17 @@ function StationsPage({ onBack, onEnter, onNavigate }) {
             ))}
           </div>
         </div>
-        <div className="station-map">
-          <span>♻</span>
-          <span>♻</span>
-          <span>♻</span>
-          <b>●</b>
-        </div>
+        <StationMap />
       </section>
     </main>
   );
 }
 function PricingPage({ onBack, onEnter, onNavigate }) {
   const rates = [
-    ["Metal", "₦210", "Aluminium, copper, steel and cans"],
-    ["Plastic", "₦130", "PET bottles and clean plastics"],
-    ["E-Waste", "₦180", "Small electronics, cables and devices"],
-    ["Paper", "₦100", "Cardboard and office paper"],
+    ["Metal", "&#x20A6;210", "Aluminium, copper, steel and cans"],
+    ["Plastic", "&#x20A6;130", "PET bottles and clean plastics"],
+    ["E-Waste", "&#x20A6;180", "Small electronics, cables and devices"],
+    ["Paper", "&#x20A6;100", "Cardboard and office paper"],
   ];
   return (
     <main className="public-page">
@@ -889,7 +925,7 @@ function PricingPage({ onBack, onEnter, onNavigate }) {
 }
 function CollectorAuth({ onBack, onNavigate, onEnter }) {
   const [register, setRegister] = useState(false);
-  const [email, setEmail] = useState("collector@reko.local");
+  const [email, setEmail] = useState("test.collector@reko.local");
   const [name, setName] = useState("REKO Collector");
   const [password, setPassword] = useState("collector123");
   return (
@@ -927,6 +963,7 @@ function CollectorAuth({ onBack, onNavigate, onEnter }) {
         >
           {register ? "Create collector account" : "Log in"}
         </button>
+        {!register && <small className="demo-hint collector-demo-hint">Test collector: test.collector@reko.local / collector123</small>}
         <button className="switch-auth" onClick={() => setRegister(!register)}>
           {register
             ? "Already registered? Log in"
@@ -936,151 +973,109 @@ function CollectorAuth({ onBack, onNavigate, onEnter }) {
     </main>
   );
 }
-function CollectorDashboard({ onBack, onNavigate }) {
+function CollectorDashboard({ onSignOut, onNavigate }) {
   const [pickups, setPickups] = useState([]);
   const [estimates, setEstimates] = useState({});
   const [message, setMessage] = useState("");
+  const jobFlow = ["collector_assigned", "estimate_submitted", "estimate_approved", "completed"];
   async function load() {
-    try {
-      const result = await api("/collector/pickups");
-      setPickups(result.pickups);
-    } catch (error) {
-      setMessage(error.message);
-    }
+    try { const result = await api("/collector/pickups"); setPickups(result.pickups || []); }
+    catch (error) { setMessage(error.message); }
   }
-  useEffect(() => {
-    load();
-  }, []);
-  async function estimate(id) {
+  useEffect(() => { load(); const interval = setInterval(load, 4000); return () => clearInterval(interval); }, []);
+  async function submitEstimate(id) {
     try {
-      const amount = Number(estimates[id]);
-      const result = await api(`/collector/pickups/${id}/estimate`, {
-        method: "POST",
-        body: JSON.stringify({ amount }),
-      });
-      setPickups((rows) =>
-        rows.map((row) => (row.id === id ? result.pickup : row)),
-      );
-      setMessage("Estimate saved. Funds can now be released.");
-    } catch (error) {
-      setMessage(error.message);
-    }
+      const result = await api(`/collector/pickups/${id}/estimate`, { method: "POST", body: JSON.stringify({ amount: Number(estimates[id]) }) });
+      setPickups((rows) => rows.map((row) => row.id === id ? result.pickup : row));
+      setMessage("Estimate sent to the customer.");
+    } catch (error) { setMessage(error.message); }
   }
-  async function release(id) {
+  async function approveEstimate(id) {
     try {
-      const result = await api(`/collector/pickups/${id}/release`, {
-        method: "POST",
-      });
-      setPickups((rows) =>
-        rows.map((row) => (row.id === id ? result.pickup : row)),
-      );
+      const result = await api(`/collector/pickups/${id}/approve`, { method: "POST" });
+      setPickups((rows) => rows.map((row) => row.id === id ? result.pickup : row));
+      setMessage("Estimate approved. Release the funds when ready.");
+    } catch (error) { setMessage(error.message); }
+  }
+  async function releaseFunds(id) {
+    try {
+      const result = await api(`/collector/pickups/${id}/release`, { method: "POST" });
+      setPickups((rows) => rows.map((row) => row.id === id ? result.pickup : row));
       setMessage("Funds released to the customer wallet.");
-    } catch (error) {
-      setMessage(error.message);
-    }
+    } catch (error) { setMessage(error.message); }
   }
+  const incoming = pickups.filter((pickup) => ["requested", "collector_assigned"].includes(pickup.status));
+  const jobs = pickups.filter((pickup) => !["requested", "collector_assigned"].includes(pickup.status));
+  const completed = pickups.filter((pickup) => pickup.status === "completed");
+  const totalEarned = completed.reduce((sum, pickup) => sum + Number(pickup.collectorEstimate || pickup.estimatedPayout || 0), 0);
+  const formatMoney = (amount) => `₦${Number(amount || 0).toLocaleString("en-NG", { minimumFractionDigits: 2 })}`;
+  const statusLabel = (status) => status.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+  const advanceIndex = (status) => Math.max(0, jobFlow.indexOf(status));
   return (
-    <main className="collector-dashboard">
-      <PublicHeader onBack={onBack} onEnter={onBack} onNavigate={onNavigate} />
-      <section className="collector-content">
-        <div className="collector-heading">
-          <span className="eyebrow">Collector workspace</span>
-          <h1>Pickup requests</h1>
-          <p>
-            Review customer orders, provide a final estimate, and release
-            completed payouts.
-          </p>
+    <div className="app-shell">
+      <header className="topbar">
+        <Logo /><span className="role-badge">Collector</span>
+        <nav>
+          <button className="selected"><Home />Dashboard</button>
+          <button onClick={() => setMessage("Jobs are shown in your route below.")}><PackageCheck />Jobs</button>
+          <button onClick={() => setMessage(`Completed earnings: ${formatMoney(totalEarned)}`)}><WalletCards />Earnings</button>
+          <button onClick={() => setMessage("Collector profile settings are coming soon.")}><User />Profile</button>
+        </nav>
+        <div className="top-actions">
+          <NotificationBell onMessage={setMessage} />
+          <button className="user-menu"><span>C</span>Collector <ChevronDown size={16} /></button>
+          <button className="mobile-menu"><Menu /></button>
         </div>
-        <div className="collector-list">
-          {pickups.length === 0 ? (
-            <div className="collector-empty">
-              <Truck />
-              <h2>No pickup requests yet</h2>
-              <p>
-                Sign in as a user, create a pickup, then return here to manage
-                it.
-              </p>
-            </div>
-          ) : (
-            pickups.map((p) => (
-              <article className="collector-order" key={p.id}>
-                <div className="collector-order-top">
-                  <span className="material-badge">
-                    {materials.find((m) => m.name === p.material)?.icon || "♻"}
-                  </span>
-                  <div>
-                    <h2>{p.material} pickup</h2>
-                    <p>
-                      {p.weight} kg · {p.location}
-                    </p>
-                    <small>
-                      Customer estimate: ₦
-                      {Number(p.estimatedPayout).toLocaleString("en-NG", {
-                        minimumFractionDigits: 2,
-                      })}
-                    </small>
-                  </div>
-                  <strong className={`collector-status ${p.status}`}>
-                    {p.status}
-                  </strong>
-                </div>
-                <div className="collector-order-actions">
-                  {p.status !== "released" && (
-                    <>
-                      <label>
-                        Collector estimate
-                        <input
-                          type="number"
-                          min="1"
-                          value={
-                            estimates[p.id] ??
-                            p.collectorEstimate ??
-                            p.estimatedPayout
-                          }
-                          onChange={(e) =>
-                            setEstimates({
-                              ...estimates,
-                              [p.id]: e.target.value,
-                            })
-                          }
-                        />
-                      </label>
-                      <button
-                        className="outline"
-                        onClick={() => estimate(p.id)}
-                      >
-                        Save estimate
-                      </button>
-                      <button
-                        className="primary"
-                        disabled={!p.collectorEstimate && !estimates[p.id]}
-                        onClick={() => release(p.id)}
-                      >
-                        Release funds
-                      </button>
-                    </>
-                  )}
-                  {p.status === "released" && (
-                    <span className="released-note">
-                      ✓ Funds released to customer wallet
-                    </span>
-                  )}
-                </div>
-              </article>
-            ))
-          )}
+      </header>
+      <main className="dashboard">
+        <section className="welcome-banner">
+          <div><h1>Welcome back, Collector! <span>🚚</span></h1><p>You have {incoming.length} pickup request{incoming.length === 1 ? "" : "s"} waiting nearby.</p></div>
+          <div className="balance"><small>Today's earnings <EyeOff size={15} /></small><strong>{formatMoney(totalEarned)}</strong><button className="primary small" onClick={() => setMessage("Payout request recorded for this demo.")}>▣ Cash out</button></div>
+          <div className="collector-rating"><Star fill="currentColor" size={20} /><strong>4.9</strong><small>{completed.length} pickups completed</small></div>
+        </section>
+        <section className="stats-row">
+          <div className="stat-card"><div className="stat-icon recycle"><PackageCheck size={20} /></div><div><strong>{jobs.length}</strong><small>Active jobs</small></div></div>
+          <div className="stat-card"><div className="stat-icon pending"><Clock size={20} /></div><div><strong>{incoming.length}</strong><small>Pending requests</small></div></div>
+          <div className="stat-card"><div className="stat-icon earn"><TrendingUp size={20} /></div><div><strong>{formatMoney(totalEarned)}</strong><small>Total released</small></div></div>
+          <div className="stat-card"><div className="stat-icon impact"><Star size={20} /></div><div><strong>4.9 ★</strong><small>Customer rating</small></div></div>
+        </section>
+        <div className="content-grid">
+          <div className="main-column">
+            <section className="panel incoming-requests">
+              <div className="panel-heading"><div className="heading-icon"><Bell /></div><span><h2>Incoming Requests</h2><p>Review customer pickups and submit a final estimate</p></span></div>
+              <div className="request-list">
+                {incoming.length === 0 && <p className="empty-state">You're all caught up — no pending requests right now.</p>}
+                {incoming.map((pickup) => <div className="request-row" key={pickup.id}>
+                  <div className="request-main"><b>{pickup.id}</b><span className="tag">{pickup.material}</span><small>{pickup.weight} kg · Assigned pickup</small><p><MapPin size={13} />{pickup.location}</p></div>
+                  <div className="request-side"><strong>{formatMoney(pickup.estimatedPayout)}</strong><small>{new Date(pickup.createdAt).toLocaleString()}</small><div className="request-actions"><input className="collector-estimate-input" type="number" min="1" placeholder="Estimate" value={estimates[pickup.id] || ""} onChange={(event) => setEstimates({ ...estimates, [pickup.id]: event.target.value })} /><button className="accept" disabled={!estimates[pickup.id]} onClick={() => submitEstimate(pickup.id)}><CheckCircle2 size={15} />Send estimate</button></div></div>
+                </div>)}
+              </div>
+            </section>
+            <section className="panel active-jobs">
+              <div className="panel-heading"><div className="heading-icon"><Navigation /></div><span><h2>Your Route</h2><p>Track estimates, approvals, and completed payouts</p></span></div>
+              <div className="job-list">
+                {jobs.length === 0 && <p className="empty-state">No active jobs yet. New assigned pickups will appear here.</p>}
+                {jobs.map((pickup) => <div className="job-card" key={pickup.id}>
+                  <div className="job-top"><b>{pickup.id}</b><span className={`status ${pickup.status.replaceAll("_", "-")}`}>{statusLabel(pickup.status)}</span></div>
+                  <p className="job-customer">{pickup.material} · {pickup.weight} kg · {formatMoney(pickup.collectorEstimate || pickup.estimatedPayout)}</p>
+                  <p className="job-address"><MapPin size={13} />{pickup.location}</p>
+                  <div className="job-stepper">{jobFlow.map((step, index) => <span key={step} className={advanceIndex(pickup.status) >= index ? "done" : ""} />)}</div>
+                  <div className="job-bottom"><strong>{formatMoney(pickup.collectorEstimate || pickup.estimatedPayout)}</strong>{pickup.status === "estimate_submitted" && <button className="primary small" onClick={() => approveEstimate(pickup.id)}>Approve estimate <CheckCircle2 size={14} /></button>}{pickup.status === "estimate_approved" && <button className="primary small" onClick={() => releaseFunds(pickup.id)}>Release funds <ArrowRight size={14} /></button>}{pickup.status === "completed" && <span className="released-note">Funds released</span>}</div>
+                </div>)}
+              </div>
+            </section>
+          </div>
+          <aside>
+            <section className="panel earnings-panel"><div className="section-title"><h2>This Week</h2><a onClick={() => setMessage(`Total released: ${formatMoney(totalEarned)}`)}>Summary</a></div><div className="earnings-chart">{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day, index) => <div className="bar-col" key={day}><div className="bar" style={{ height: `${Math.max(8, Math.min(90, totalEarned / 1000 + index * 4))}px` }} /><small>{day}</small></div>)}</div><div className="earnings-total"><span>Total released</span><strong>{formatMoney(totalEarned)}</strong></div></section>
+            <section className="panel profile-card"><div className="section-title"><h2>Collector Profile</h2><Settings size={18} /></div><div className="profile-row"><span className="avatar-lg">C</span><div><b>REKO Collector</b><small>Active collector account</small></div></div><div className="profile-stats"><span><Star size={16} />4.9 average rating</span><span><CheckCircle2 size={16} />Pickup workflow enabled</span><span><Award size={16} />Trusted collector</span></div></section>
+          </aside>
         </div>
-      </section>
-      {message && (
-        <button className="toast" onClick={() => setMessage("")}>
-          {message}
-          <X size={16} />
-        </button>
-      )}
-    </main>
+        {message && <button className="toast" onClick={() => setMessage("")}>{message}<X size={16} /></button>}
+      </main>
+      <button className="signout" onClick={onSignOut}>Sign out</button>
+    </div>
   );
-}
-function WorkspacePage({ type, onBack, onNavigate, walletId }) {
+}function WorkspacePage({ type, onBack, onNavigate, walletId }) {
   const [openHelp, setOpenHelp] = useState(0);
   const [wallet, setWallet] = useState(null);
   const [amount, setAmount] = useState("500");
@@ -1094,7 +1089,7 @@ function WorkspacePage({ type, onBack, onNavigate, walletId }) {
     wallet: ["Wallet", "Manage your balance, payouts, and bill payments."],
     rates: [
       "Rates",
-      "Understand today’s indicative payout rates before you request a pickup.",
+      "Understand today's indicative payout rates before you request a pickup.",
     ],
     help: [
       "Help Center",
@@ -1172,15 +1167,7 @@ function WorkspacePage({ type, onBack, onNavigate, walletId }) {
           </button>
         </nav>
         <div className="top-actions">
-          <button
-            className="bell"
-            onClick={() =>
-              setMessage("Welcome back, User! You have no new notifications.")
-            }
-          >
-            <Bell />
-            <i />
-          </button>
+          <NotificationBell onMessage={setMessage} />
           <button className="user-menu">
             <span>U</span>User <ChevronDown size={16} />
           </button>
@@ -1188,7 +1175,7 @@ function WorkspacePage({ type, onBack, onNavigate, walletId }) {
       </header>
       <main className="workspace-page">
         <button className="back-link" onClick={onBack}>
-          ← Back to dashboard
+          &larr; Back to dashboard
         </button>
         <span className="eyebrow">REKO workspace</span>
         <h1>{content[0]}</h1>
@@ -1200,7 +1187,7 @@ function WorkspacePage({ type, onBack, onNavigate, walletId }) {
               <div className="wallet-summary">
                 <span>Available balance</span>
                 <strong>
-                  ₦
+                  &#x20A6;
                   {wallet
                     ? Number(wallet.balance).toLocaleString("en-NG", {
                         minimumFractionDigits: 2,
@@ -1248,16 +1235,16 @@ function WorkspacePage({ type, onBack, onNavigate, walletId }) {
                   <button
                     onClick={() => setMessage("Create account flow opened.")}
                   >
-                    <span>🏦</span>Create Account
+                    <span>&#x1F3E6;</span>Create Account
                   </button>
                   <button onClick={() => setMessage("Send money flow opened.")}>
-                    <span>💸</span>Send Money
+                    <span>&#x1F4B8;</span>Send Money
                   </button>
                   <button onClick={() => setBiller("Mobile data")}>
-                    <span>📱</span>Airtime & Data
+                    <span>&#x1F4F1;</span>Airtime & Data
                   </button>
                   <button onClick={() => setBiller("Electricity")}>
-                    <span>⚡</span>Pay Electricity
+                    <span>&#x26A1;</span>Pay Electricity
                   </button>
                 </div>
               </div>
@@ -1269,7 +1256,7 @@ function WorkspacePage({ type, onBack, onNavigate, walletId }) {
                 </p>
                 <div className="wallet-form">
                   <label>
-                    Amount (₦)
+                    Amount (&#x20A6;)
                     <input
                       value={amount}
                       onChange={(e) => setAmount(e.target.value)}
@@ -1342,7 +1329,7 @@ function WorkspacePage({ type, onBack, onNavigate, walletId }) {
                     {wallet.transactions.slice(0, 6).map((tx) => (
                       <div className="wallet-transaction" key={tx.id}>
                         <span className={tx.type}>
-                          {tx.type === "credit" ? "+" : "−"}₦
+                          {tx.type === "credit" ? "+" : "&minus;"}&#x20A6;
                           {Number(tx.amount).toLocaleString("en-NG", {
                             minimumFractionDigits: 2,
                           })}
@@ -1354,7 +1341,7 @@ function WorkspacePage({ type, onBack, onNavigate, walletId }) {
                           </small>
                         </p>
                         <strong>
-                          ₦
+                          &#x20A6;
                           {Number(tx.balance).toLocaleString("en-NG", {
                             minimumFractionDigits: 2,
                           })}
@@ -1373,16 +1360,16 @@ function WorkspacePage({ type, onBack, onNavigate, walletId }) {
           {type === "rates" && (
             <div className="workspace-rate-list">
               <span>
-                Metal <b>₦210 / kg</b>
+                Metal <b>&#x20A6;210 / kg</b>
               </span>
               <span>
-                Plastic <b>₦130 / kg</b>
+                Plastic <b>&#x20A6;130 / kg</b>
               </span>
               <span>
-                E-Waste <b>₦180 / kg</b>
+                E-Waste <b>&#x20A6;180 / kg</b>
               </span>
               <span>
-                Paper <b>₦100 / kg</b>
+                Paper <b>&#x20A6;100 / kg</b>
               </span>
             </div>
           )}
@@ -1438,7 +1425,7 @@ function App() {
   async function collectorEnter(
     credentials = {
       name: "REKO Collector",
-      email: "collector@reko.local",
+      email: "test.collector@reko.local",
       password: "collector123",
     },
     register = false,
@@ -1479,7 +1466,8 @@ function App() {
       />
     );
   if (screen === "collectors")
-    return <CollectorAuth onBack={() => go("opening")} onNavigate={go} />;
+    return <CollectorAuth onBack={() => go("opening")} onNavigate={go} onEnter={collectorEnter} />;
+  if (screen === "collector-dashboard") return <CollectorDashboard onSignOut={() => { localStorage.removeItem("reko-session-token"); go("collectors"); }} onNavigate={go} />;
   if (screen === "stations")
     return (
       <StationsPage
@@ -1506,3 +1494,21 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")).render(<App />);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

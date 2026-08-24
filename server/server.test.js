@@ -7,7 +7,7 @@ const testDb = path.resolve("data", "reko-test-" + process.pid + ".sqlite");
 for (const file of [testDb, `${testDb}-shm`, `${testDb}-wal`])
   if (fs.existsSync(file)) fs.rmSync(file);
 process.env.REKO_DB_PATH = testDb;
-const walletService = await import("./services/wemaClient.js");
+const walletService = await import("./services/walletService.js");
 
 const {
   findOrCreateDemoUser,
@@ -15,6 +15,8 @@ const {
   creditWallet,
   createPickup,
   estimatePickup,
+  approvePickupEstimate,
+  listNotifications,
   releasePickupFunds,
   registerCollector,
   findCollector,
@@ -63,8 +65,10 @@ test("collector estimate release credits the customer wallet", () => {
     estimatedPayout: 2100,
   });
   estimatePickup(pickup.id, 2500);
+  assert.equal(listNotifications({ userId: user.user.id })[0].type, "incoming_estimate");
+  approvePickupEstimate(pickup.id);
   const released = releasePickupFunds(pickup.id);
-  assert.equal(released.status, "released");
+  assert.equal(released.status, "completed");
   assert.equal(getWalletForUser(user.wallet.id, user.user.id).balance, 2500);
 });
 
@@ -82,3 +86,5 @@ test.after(() => {
   for (const file of [testDb, `${testDb}-shm`, `${testDb}-wal`])
     if (fs.existsSync(file)) fs.rmSync(file);
 });
+
+
